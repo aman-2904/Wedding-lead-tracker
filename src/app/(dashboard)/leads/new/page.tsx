@@ -25,6 +25,14 @@ export default async function NewLeadPage() {
                 <Input id="phone" name="phone" />
               </div>
               <div className="grid gap-2">
+                <Label htmlFor="wedding_date">Wedding Start Date</Label>
+                <Input id="wedding_date" name="wedding_date" type="date" />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="wedding_end_date">Wedding End Date</Label>
+                <Input id="wedding_end_date" name="wedding_end_date" type="date" />
+              </div>
+              <div className="grid gap-2">
                 <Label htmlFor="wedding_city">Wedding City</Label>
                 <Input id="wedding_city" name="wedding_city" />
               </div>

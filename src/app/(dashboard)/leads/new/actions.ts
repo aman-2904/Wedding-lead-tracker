@@ -24,6 +24,8 @@ export async function createLead(formData: FormData): Promise<void> {
 
   const client_name = formData.get('client_name') as string
   const phone = formData.get('phone') as string
+  const wedding_date = formData.get('wedding_date') as string || null
+  const wedding_end_date = formData.get('wedding_end_date') as string || null
   const wedding_city = formData.get('wedding_city') as string
   const guests = formData.get('guests') ? parseInt(formData.get('guests') as string) : null
   const budget = formData.get('budget') ? parseFloat(formData.get('budget') as string) : null
@@ -37,6 +39,8 @@ export async function createLead(formData: FormData): Promise<void> {
   const { data, error } = await supabase.from('leads').insert({
     client_name,
     phone,
+    wedding_date,
+    wedding_end_date,
     wedding_city,
     guests,
     budget,

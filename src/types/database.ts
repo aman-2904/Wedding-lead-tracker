@@ -43,6 +43,7 @@ export type Lead = {
   client_name: string
   phone: string | null
   wedding_date: string | null
+  wedding_end_date: string | null
   wedding_city: string | null
   guests: number | null
   budget: number | null

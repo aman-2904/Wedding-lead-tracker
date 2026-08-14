@@ -57,8 +57,12 @@ export default async function LeadDetailsPage({
               <span className="font-medium">{lead.phone || '-'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Wedding Date:</span>
-              <span className="font-medium">{lead.wedding_date || '-'}</span>
+              <span className="text-muted-foreground">Wedding Dates:</span>
+              <span className="font-medium">
+                {lead.wedding_date && lead.wedding_end_date 
+                  ? `${lead.wedding_date} to ${lead.wedding_end_date}` 
+                  : lead.wedding_date || lead.wedding_end_date || '-'}
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Wedding City:</span>
