@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Checkbox } from '@/components/ui/checkbox'
 
 export default async function NewLeadPage() {
   const { stages, branches, owners } = await getFormData()
@@ -33,6 +34,14 @@ export default async function NewLeadPage() {
                 <Input id="wedding_end_date" name="wedding_end_date" type="date" />
               </div>
               <div className="grid gap-2">
+                <Label htmlFor="tentative_date">Tentative Date</Label>
+                <Input id="tentative_date" name="tentative_date" placeholder="e.g. Winter 2026" />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="rooms_required">Rooms Required</Label>
+                <Input id="rooms_required" name="rooms_required" type="number" min="0" />
+              </div>
+              <div className="grid gap-2">
                 <Label htmlFor="wedding_city">Wedding City</Label>
                 <Input id="wedding_city" name="wedding_city" />
               </div>
@@ -57,6 +66,17 @@ export default async function NewLeadPage() {
                   ))}
                 </select>
               </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox id="is_non_veg" name="is_non_veg" value="true" />
+                <Label htmlFor="is_non_veg" className="font-normal text-sm">Non-Veg Food Required</Label>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox id="alcohol_required" name="alcohol_required" value="true" />
+                <Label htmlFor="alcohol_required" className="font-normal text-sm">Alcohol Required</Label>
+              </div>
+
               <div className="grid gap-2">
                 <Label htmlFor="branch_id">Branch</Label>
                 <select 

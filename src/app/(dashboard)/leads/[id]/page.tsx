@@ -112,13 +112,29 @@ export default async function LeadDetailsPage({
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Venue & Follow-up
+              Venue & Requirements
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Hotel/Venue:</span>
               <span className="font-medium">{lead.hotel_venue || '-'}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Tentative Date:</span>
+              <span className="font-medium">{lead.tentative_date || '-'}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Rooms Required:</span>
+              <span className="font-medium">{lead.rooms_required || '-'}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Food Preference:</span>
+              <span className="font-medium">{lead.is_non_veg ? 'Non-Veg' : 'Veg Only'}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Alcohol:</span>
+              <span className="font-medium">{lead.alcohol_required ? 'Required' : 'Not Required'}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Next Follow-up:</span>

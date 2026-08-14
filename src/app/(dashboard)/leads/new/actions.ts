@@ -26,6 +26,10 @@ export async function createLead(formData: FormData): Promise<void> {
   const phone = formData.get('phone') as string
   const wedding_date = formData.get('wedding_date') as string || null
   const wedding_end_date = formData.get('wedding_end_date') as string || null
+  const tentative_date = formData.get('tentative_date') as string || null
+  const rooms_required = formData.get('rooms_required') ? parseInt(formData.get('rooms_required') as string) : null
+  const is_non_veg = formData.get('is_non_veg') === 'true'
+  const alcohol_required = formData.get('alcohol_required') === 'true'
   const wedding_city = formData.get('wedding_city') as string
   const guests = formData.get('guests') ? parseInt(formData.get('guests') as string) : null
   const budget = formData.get('budget') ? parseFloat(formData.get('budget') as string) : null
@@ -41,6 +45,10 @@ export async function createLead(formData: FormData): Promise<void> {
     phone,
     wedding_date,
     wedding_end_date,
+    tentative_date,
+    rooms_required,
+    is_non_veg,
+    alcohol_required,
     wedding_city,
     guests,
     budget,

@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   let query = supabase
     .from('leads')
     .select(`
-      id, lead_number, date_added, client_name, phone, wedding_date, wedding_end_date, wedding_city, guests, budget,
+      id, lead_number, date_added, client_name, phone, wedding_date, wedding_end_date, tentative_date, rooms_required, is_non_veg, alcohol_required, wedding_city, guests, budget,
       hotel_venue, next_follow_up, notes, created_at,
       stages:stage_id (name),
       branches:branch_id (name),
@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 
   // Create CSV header
   const headers = [
-    'Lead #', 'Date Added', 'Client Name', 'Phone', 'Wedding Start Date', 'Wedding End Date', 'City', 'Guests', 'Budget',
+    'Lead #', 'Date Added', 'Client Name', 'Phone', 'Wedding Start Date', 'Wedding End Date', 'Tentative Date', 'Rooms Required', 'Non-Veg', 'Alcohol', 'City', 'Guests', 'Budget',
     'Stage', 'Branch', 'Sales Owner', 'Hotel/Venue', 'Next Follow-up', 'Notes'
   ]
 
@@ -47,6 +47,10 @@ export async function GET(request: Request) {
     `"${lead.phone || ''}"`,
     lead.wedding_date || '',
     lead.wedding_end_date || '',
+    `"${lead.tentative_date || ''}"`,
+    lead.rooms_required || '',
+    lead.is_non_veg ? 'Yes' : 'No',
+    lead.alcohol_required ? 'Yes' : 'No',
     `"${lead.wedding_city || ''}"`,
     lead.guests || '',
     lead.budget || '',

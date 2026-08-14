@@ -44,6 +44,10 @@ export type Lead = {
   phone: string | null
   wedding_date: string | null
   wedding_end_date: string | null
+  tentative_date: string | null
+  rooms_required: number | null
+  is_non_veg: boolean | null
+  alcohol_required: boolean | null
   wedding_city: string | null
   guests: number | null
   budget: number | null
